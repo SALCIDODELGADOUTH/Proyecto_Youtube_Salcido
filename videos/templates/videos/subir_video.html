@@ -1,0 +1,109 @@
+{% extends 'videos/base.html' %}
+
+{% block title %}Subir Video | YouTube Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="text-center mb-5">
+                <i class="fab fa-youtube fa-4x text-danger mb-3"></i>
+                <h1 class="display-4" style="color: var(--youtube-black); font-weight: 700;">📤 Subir Video</h1>
+                <p class="lead text-muted">Sube tu contenido directamente desde Django</p>
+            </div>
+
+            <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-header bg-gradient text-white p-3">
+                    <h4 class="mb-0"><i class="fas fa-upload"></i> Información del Video</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data" id="uploadForm" action="{% url 'videos:subir_video' %}">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-heading text-danger"></i> Título del Video
+                            </label>
+                            <input type="text" name="titulo" class="form-control form-control-lg" 
+                                   placeholder="Ej: Mi video con números 123" required>
+                            <small class="text-muted">El título que aparecerá en YouTube</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-align-left text-danger"></i> Descripción
+                            </label>
+                            <textarea name="descripcion" class="form-control" rows="4" 
+                                      placeholder="Describe de qué trata tu video..."></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-folder text-danger"></i> Categoría
+                            </label>
+                            <select name="categoria" class="form-select">
+                                <option value="22">People & Blogs</option>
+                                <option value="27" selected>Education</option>
+                                <option value="28">Science & Technology</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-eye text-danger"></i> Privacidad
+                            </label>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" name="privacidad" value="private" class="btn-check" id="private" checked>
+                                <label class="btn btn-outline-secondary" for="private">Privado</label>
+                                
+                                <input type="radio" name="privacidad" value="public" class="btn-check" id="public">
+                                <label class="btn btn-outline-danger" for="public">Público</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-video text-danger"></i> Seleccionar Archivo
+                            </label>
+                            <input type="file" name="video" class="form-control" accept="video/*" required id="videoFile">
+                            
+                            <div id="videoPreview" class="mt-3 d-none">
+                                <video class="w-100 rounded shadow-sm" style="max-height: 300px;" controls></video>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-danger btn-lg shadow">
+                                <i class="fas fa-cloud-upload-alt"></i> Iniciar Subida
+                            </button>
+                            <a href="{% url 'videos:inicio' %}" class="btn btn-link text-muted">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Preview del video para que se vea profesional
+    document.getElementById('videoFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const preview = document.getElementById('videoPreview');
+            const video = preview.querySelector('video');
+            video.src = URL.createObjectURL(file);
+            preview.classList.remove('d-none');
+        }
+    });
+</script>
+
+<style>
+    .bg-gradient {
+        background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%) !important;
+    }
+    .card { border-radius: 20px; }
+    .btn-danger { background: #FF0000; border: none; }
+</style>
+{% endblock %}
+
